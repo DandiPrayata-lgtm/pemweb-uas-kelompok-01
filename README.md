@@ -1,8 +1,10 @@
 # 🖥️ AmbaNet
 
+Project ini merupakan kelanjutan dari tugas UTS menjadi **Milestone 1 Proyek UAS (Frontend Focus)** dengan menerapkan arsitektur **Model-View-Controller (MVC)** (Express.js, EJS, MySQL) serta modernisasi antarmuka sisi klien menggunakan **Vanilla JavaScript (ES6+)** dan manipulasi DOM.
+
 Aplikasi berbasis web untuk mengelola operasional **Warung Internet (Warnet)**, mulai dari pengelolaan komputer, data member, produk, hingga transaksi rental komputer.
 
-Project ini dikembangkan sebagai bagian dari tugas praktikum/UTS dengan menerapkan konsep **Model-View-Controller (MVC)** menggunakan Express.js, EJS, dan MySQL.
+**Repositori UAS:** `https://github.com/DandiPrayata-lgtm/pemweb-uas-kelompok-01`
 
 ## 📌 Deskripsi Project
 
@@ -137,45 +139,39 @@ Alur serupa diterapkan pada fitur Member, Produk, dan Rental.
 
 ## 📂 Struktur Direktori Project
 
-Berikut gambaran struktur direktori aplikasi:
-
 ```text
-warnet/
+pemweb-uas-kelompok-01/
 │
 ├── config/
 │   └── database.js
 │
 ├── controllers/
 │   ├── computer.controller.js
-│   ├── rental.controller.js
-│   └── produk.controller.js
+│   ├── member.controller.js
+│   ├── produk.controller.js
+│   └── rental.controller.js
 │
 ├── models/
 │   ├── computer.model.js
-│   ├── rental.model.js
-│   └── produk.model.js
+│   ├── member.model.js
+│   ├── produk.model.js
+│   └── rental.model.js
 │
 ├── routes/
 │   ├── computer.routes.js
-│   ├── rental.routes.js
-│   └── produk.routes.js
+│   ├── member.routes.js
+│   ├── produk.routes.js
+│   └── rental.routes.js
 │
 ├── views/
 │   ├── pages/
 │   │   ├── computers/
+│   │   ├── members/
 │   │   │   ├── index.ejs
 │   │   │   ├── tambah.ejs
 │   │   │   └── edit.ejs
-│   │   │
-│   │   ├── rentals/
-│   │   │   ├── index.ejs
-│   │   │   ├── tambah.ejs
-│   │   │   └── edit.ejs
-│   │   │
-│   │   └── products/
-│   │       ├── index.ejs
-│   │       ├── tambah.ejs
-│   │       └── edit.ejs
+│   │   ├── products/
+│   │   └── rentals/
 │   │
 │   └── partials/
 │       ├── header.ejs
@@ -183,13 +179,18 @@ warnet/
 │       └── footer.ejs
 │
 ├── public/
-│   └── (file statis seperti gambar, CSS, dan JavaScript)
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       ├── modul-members.js
+│       ├── [nama-file-rental].js
+│       ├── [nama-file-produk].js
+│       └── [nama-file-computer].js
 │
-├── .env
 ├── .env.example
 ├── .gitignore
 ├── app.js
-├── db_warnet.sql
+├── database.sql
 ├── package.json
 └── package-lock.json
 ```
@@ -249,7 +250,7 @@ Ikuti langkah-langkah berikut untuk menjalankan aplikasi di komputer lokal.
 Buka terminal atau Git Bash, kemudian jalankan:
 
 ```bash
-git clone https://github.com/ryanthaaa/pemweb-uts-kelompok-1.git
+git clone https://github.com/DandiPrayata-lgtm/pemweb-uas-kelompok-01.git
 ```
 
 Ganti URL tersebut dengan URL repository kelompok yang sebenarnya.
@@ -322,27 +323,22 @@ http://localhost:3000
 
 ## 🌿 Kolaborasi dengan Git dan GitHub
 
-Project dikembangkan secara berkelompok menggunakan Git dan GitHub.
+Project dikembangkan menggunakan **Feature Branch Workflow** dengan standar **Conventional Commits** dan **Pull Request (PR)**:
 
-Setiap anggota mengerjakan fitur melalui branch masing-masing untuk memisahkan pekerjaan.
-
-### Branch yang Digunakan
-
-| Branch | Pekerjaan |
+| Branch | Fungsi |
 |---|---|
-| `main` | Branch utama project. |
-| `fitur/member` | Pengembangan fitur Member. |
-| `fitur/produk` | Pengembangan fitur Produk. |
-| `fitur/computer` | Pengembangan fitur Computer. |
-| `fitur/rental` | Pengembangan fitur Rental. |
+| `main` | Branch utama (rilis stabil). |
+| `development` | Branch integrasi seluruh fitur sebelum digabung ke `main`. |
+| `feature/frontend-member-dandi` | Modernisasi frontend modul Member. |
+| `feature/frontend-rental-[rian]` | Modernisasi frontend modul Rental. |
+| `feature/frontend-produk-[bayu]` | Modernisasi frontend modul Produk. |
+| `feature/frontend-computer-[rama]` | Modernisasi frontend modul Computer. |
 
 ### Alur Kolaborasi
-
-1. Setiap anggota mengerjakan fitur pada branch masing-masing.
-2. Perubahan disimpan menggunakan `git add` dan `git commit`.
-3. Anggota mengirim perubahan menggunakan `git push` ke branch masing-masing.
-4. Perubahan fitur digabungkan ke branch `main` oleh anggota yang bertanggung jawab.
-5. Anggota lain mengambil perubahan terbaru dari `main` ke branch pekerjaan masing-masing.
+1. Membuat branch fitur baru dari branch `development`.
+2. Melakukan commit mandiri menggunakan format *Conventional Commits* (contoh: `feat(members): tambah modal kustom, event delegation, live search, dan validasi regex`).
+3. Melakukan push ke branch fitur masing-masing dan membuka **Pull Request (PR)** ke branch `development`.
+4. Setelah seluruh fitur teruji dan di-merge ke `development`, dilakukan PR akhir dari `development` ke `main`.
 
 Contoh mengirim perubahan:
 
@@ -361,16 +357,16 @@ git merge origin/fitur/produk
 git push origin main
 ```
 
-## 👥 Anggota Kelompok
+## 👥 Anggota Kelompok & Pembagian Modul Frontend
 
 Berikut anggota yang berkontribusi dalam pengembangan aplikasi:
 
-| Anggota | Tanggung Jawab | GitHub |
-|---|---|---|
-| Ryan | Pengembangan dan integrasi fitur Computer serta pengelolaan repository | [@ryanthaaa](https://github.com/ryanthaaa) |
-| Dandi Prayata | Pengembangan fitur Member serta Merancang ERD | [@DandiPrayata-lgtm](https://github.com/DandiPrayata-lgtm) |
-| Bayu Trias | Pengembangan fitur Produk dan Pengolahan Database | [@BayuuuTriasss](https://github.com/BayuuuTriasss) |
-| Rama | Pengembangan fitur Computer | [@ramadiputra01](https://github.com/ramadiputra01) |
+| No | Nama Lengkap | NIM | Modul | Berkas JavaScript | Fitur DOM / Regex yang Dikerjakan | GitHub |
+|---|---|---|---|---|---|---|
+| 1 | Dandi Prayata | [42530009] | Member | `public/js/modul-members.js` | Custom Modal hapus (`classList`, Batal/klik luar/`Escape`), Event Delegation (`tbody` + `closest()`), Live Search & counter real-time, Validasi Regex real-time (`input` & `submit`, anti-XSS `textContent`) | [@DandiPrayata-lgtm](https://github.com/DandiPrayata-lgtm) |
+| 2 | [Nama Lengkap Ryan] | [42530033] | Rental | `public/js/[nama-file-rental].js` | Custom Modal, Event Delegation, Live Search, dan Validasi Regex | [@ryanthaaa](https://github.com/ryanthaaa) |
+| 3 | [Nama Lengkap Bayu Trias] | [42530019] | Produk | `public/js/[nama-file-produk].js` | [Isi fitur DOM / Regex modul Produk] | [@BayuuuTriasss](https://github.com/BayuuuTriasss) |
+| 4 | [Nama Lengkap Rama] | [42530040] | Computer | `public/js/[nama-file-computer].js` | [Isi fitur DOM / Regex modul Computer] | [@ramadiputra01](https://github.com/ramadiputra01) |
 
 ## 📄 Lisensi
 
