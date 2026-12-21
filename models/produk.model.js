@@ -34,7 +34,7 @@ const ProdukModel = {
         const [result] = await db.query(sql, [
             data.nama_produk,
             data.kategori || 'Makanan',
-            data.price,
+            data.harga,
             data.stok
         ]);
 

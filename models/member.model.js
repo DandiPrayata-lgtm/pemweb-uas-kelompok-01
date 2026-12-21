@@ -63,7 +63,7 @@ const MemberModel = {
         `;
 
         const [result] = await db.query(sql, [
-            data.name,
+            data.nama,
             data.no_hp,
             data.saldo,  
             data.tanggal_daftar,
