@@ -8,7 +8,7 @@ exports.getAllProducts = async (req, res) => {
         res.render('pages/produk/index', {
             pageTitle: 'Data Produk',
             produkList,
-            activePage: 'products' // Sesuaikan activePage ke 'products'
+            activePage: 'products' 
         });
 
     } catch (error) {
@@ -34,21 +34,21 @@ exports.getCreateForm = async (req, res) => {
 // CREATE: Menyimpan produk baru
 exports.createProduct = async (req, res) => {
     try {
-        const { nama_produk, kategori, price, stok } = req.body;
+        const { nama_produk, kategori, harga, stok } = req.body;
 
-        if (!nama_produk || price === undefined || stok === undefined) {
+        if (!nama_produk || harga === undefined || stok === undefined) {
             return res.status(400).send('Nama produk, harga, dan stok wajib diisi.');
         }
 
         await ProdukModel.create({
             nama_produk,
             kategori: kategori || 'Makanan',
-            price,
+            harga: harga,
             stok
         });
 
         console.log('[DATABASE] Produk berhasil ditambahkan.');
-        res.redirect('/products'); // Redirect ke /products
+        res.redirect('/products?status=updated'); 
 
     } catch (error) {
         console.error('[ERROR] createProduct:', error);
@@ -84,7 +84,7 @@ exports.updateProduct = async (req, res) => {
         const { id } = req.params;
         const { nama_produk, kategori, harga, stok } = req.body;
 
-        if (!nama_produk || price === undefined || stok === undefined) {
+        if (!nama_produk || harga === undefined || stok === undefined) {
             return res.status(400).send('Nama produk, harga, dan stok wajib diisi.');
         }
 
@@ -100,7 +100,7 @@ exports.updateProduct = async (req, res) => {
         }
 
         console.log(`[DATABASE] Produk ID ${id} berhasil diperbarui.`);
-        res.redirect('/products'); // Redirect ke /products
+        res.redirect('/products?status=updated'); 
 
     } catch (error) {
         console.error('[ERROR] updateProduct:', error);
@@ -119,7 +119,7 @@ exports.deleteProduct = async (req, res) => {
         }
 
         console.log(`[DATABASE] Produk ID ${id} berhasil dihapus.`);
-        res.redirect('/products'); // Redirect ke /products
+        res.redirect('/products'); 
 
     } catch (error) {
         console.error('[ERROR] deleteProduct:', error);
