@@ -1,4 +1,5 @@
 <%- include('../../partials/header', { pageTitle: pageTitle }) %>
+<link rel="stylesheet" href="/css/modul-rental.css">
 <%- include('../../partials/sidebar', { activePage: 'rentals' }) %>
 
 <div class="w-full max-w-3xl mx-auto">
@@ -8,18 +9,13 @@
     </div>
 
     <div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-2xl p-6 md:p-8">
-        <form action="/rentals/create" method="POST" class="space-y-5">
+        <form action="/rentals/create" method="POST" novalidate class="space-y-5" id="rental-form">
 
-            <!-- Member -->
             <div>
                 <label for="id_member" class="block text-sm font-medium text-gray-300 mb-2">
                     Member
                 </label>
-                <select
-                    name="id_member"
-                    id="id_member"
-                    class="w-full px-4 py-3 rounded-lg bg-[#09132d] border border-white/10 text-white focus:outline-none focus:border-blue-400"
-                >
+                <select name="id_member" id="id_member" class="w-full px-4 py-3 rounded-lg bg-[#09132d] border border-white/10 text-white focus:outline-none focus:border-blue-400">
                     <option value="">Tanpa Member</option>
                     <% members.forEach(member => { %>
                         <option value="<%= member.id_member %>">
@@ -29,80 +25,50 @@
                 </select>
             </div>
 
-            <!-- Komputer -->
             <div>
                 <label for="id_computer" class="block text-sm font-medium text-gray-300 mb-2">
                     Komputer <span class="text-red-400">*</span>
                 </label>
-                <select
-                    name="id"
-                    id="id_computer"
-                    required
-                    class="w-full px-4 py-3 rounded-lg bg-[#09132d] border border-white/10 text-white focus:outline-none focus:border-blue-400"
-                >
+                <select name="id_computer" id="id_computer" required class="w-full px-4 py-3 rounded-lg bg-[#09132d] border border-white/10 text-white focus:outline-none focus:border-blue-400">
                     <option value="">Pilih Komputer</option>
                     <% computers.forEach(computer => { %>
-                        <option value="<%= computer.id %>">
+                        <option value="<%= computer.id_computer %>">
                             PC <%= computer.nomor_pc %>
                         </option>
                     <% }) %>
                 </select>
+                <p id="error-pc" class="error-text hidden"></p>
             </div>
 
-            <!-- Waktu Mulai -->
             <div>
                 <label for="waktu_mulai" class="block text-sm font-medium text-gray-300 mb-2">
                     Waktu Mulai <span class="text-red-400">*</span>
                 </label>
-                <input
-                    type="datetime-local"
-                    name="waktu_mulai"
-                    id="waktu_mulai"
-                    required
-                    class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-blue-400"
-                >
+                <input type="datetime-local" name="waktu_mulai" id="waktu_mulai" required class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-blue-400">
+                <p id="error-mulai" class="error-text hidden"></p>
             </div>
 
-            <!-- Waktu Selesai -->
             <div>
                 <label for="waktu_selesai" class="block text-sm font-medium text-gray-300 mb-2">
                     Waktu Selesai
                 </label>
-                <input
-                    type="datetime-local"
-                    name="waktu_selesai"
-                    id="waktu_selesai"
-                    class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-blue-400"
-                >
+                <input type="datetime-local" name="waktu_selesai" id="waktu_selesai" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-blue-400">
+                <p id="error-waktu_selesai" class="text-red-400 text-xs mt-1 hidden"></p>
             </div>
 
-            <!-- Total Biaya -->
             <div>
                 <label for="total_biaya" class="block text-sm font-medium text-gray-300 mb-2">
                     Total Biaya
                 </label>
-                <input
-                    type="number"
-                    name="total_biaya"
-                    id="total_biaya"
-                    min="0"
-                    placeholder="Contoh: 15000"
-                    class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-400"
-                >
+                <input type="number" name="total_biaya" id="total_biaya" min="0" placeholder="Contoh: 15000" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-400">
+                <p id="error-biaya" class="error-text hidden"></p>
             </div>
 
-            <!-- Tombol -->
             <div class="flex justify-end gap-3 border-t border-white/10 pt-6">
-                <a
-                    href="/rentals"
-                    class="px-5 py-3 rounded-lg bg-white/10 text-gray-300 hover:bg-white/20 transition"
-                >
+                <a href="/rentals" class="px-5 py-3 rounded-lg bg-white/10 text-gray-300 hover:bg-white/20 transition">
                     Batal
                 </a>
-                <button
-                    type="submit"
-                    class="px-5 py-3 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition"
-                >
+                <button type="submit" class="px-5 py-3 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition">
                     Simpan Rental
                 </button>
             </div>
@@ -110,5 +76,31 @@
         </form>
     </div>
 </div>
+
+<!-- Custom Modal Konfirmasi Simpan -->
+<div id="modal-simpan-rental" class="rental-modal-overlay hidden">
+    <div class="rental-modal-card">
+        <h3 class="text-lg font-bold text-white mb-2">Konfirmasi Simpan</h3>
+        <p class="text-sm text-gray-300 mb-5">Data rental sudah valid. Yakin ingin menyimpan data ini?</p>
+        <div class="flex justify-end gap-2">
+            <button type="button" id="btn-batal-simpan" class="px-4 py-2 rounded bg-white/10 text-white">Batal</button>
+            <button type="button" id="btn-ya-simpan" class="px-4 py-2 rounded bg-blue-600 text-white">Ya, Simpan</button>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Modal Konfirmasi Simpan/Perbarui -->
+<div id="modal-simpan-rental" class="rental-modal-overlay hidden">
+    <div class="rental-modal-card">
+        <h3 class="text-lg font-bold text-white mb-2">Konfirmasi</h3>
+        <p class="text-sm text-gray-300 mb-5">Yakin ingin menyimpan data rental ini?</p>
+        <div class="flex justify-end gap-2">
+            <button type="button" id="btn-batal-simpan" class="px-4 py-2 rounded bg-white/10 text-white">Batal</button>
+            <button type="button" id="btn-ya-simpan" class="px-4 py-2 rounded bg-blue-600 text-white">Ya, Simpan</button>
+        </div>
+    </div>
+</div>
+
+<script src="/js/modul-rental.js"></script>
 
 <%- include('../../partials/footer') %>
