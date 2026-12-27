@@ -106,14 +106,14 @@ npm install
 ```
 
 ### 2. Konfigurasi Environment (`.env`)
-Salin `.env.example` menjadi `.env`, lalu sesuaikan kredensial MySQL lokal Anda *(file `.env` dan `node_modules/` dilarang terunggah ke GitHub)*:
-```env
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=
-DB_NAME=db_warnet
-DB_PORT=3306
+Salin dan sesuaikan `.env.example` menjadi `.env`, lalu sesuaikan kredensial MySQL lokal Anda *(file `.env` dan `node_modules/` dilarang terunggah ke GitHub)*:
+```env.example
 PORT=3000
+DB_HOST={your host name}
+DB_USER={username for your db}
+DB_PASSWORD={your db password}
+DB_NAME={this is the name of your db}
+DB_PORT=3306
 ```
 
 ### 3. Impor Database
