@@ -4,8 +4,8 @@ const db = require('../config/database');
 const RentalModel = {
 
     // READ: Mengambil seluruh data rental
-    getAll: async () => {
-        const sql = `
+    getAll: async (keyword = '') => {
+        let sql = `
             SELECT
                 rental.*,
                 member.nama AS nama_member,
@@ -15,10 +15,23 @@ const RentalModel = {
                 ON rental.id_member = member.id_member
             INNER JOIN computer
                 ON rental.id_computer = computer.id_computer
-            ORDER BY rental.id_rental DESC
         `;
 
-        const [rows] = await db.query(sql);
+        const params = [];
+
+        if (keyword) {
+            sql += `
+                WHERE COALESCE(member.nama, '') LIKE ?
+                    OR CAST(computer.nomor_pc AS CHAR) LIKE ?
+                    OR CAST(rental.total_biaya AS CHAR) LIKE ?
+            `;
+            const like = `%${keyword}%`;
+            params.push(like, like, like);
+        }
+
+        sql += ` ORDER BY rental.id_rental DESC`;
+
+        const [rows] = await db.query(sql, params);
         return rows;
     },
 
