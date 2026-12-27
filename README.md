@@ -1,168 +1,69 @@
-# 🖥️ AmbaNet
+# 🖥️ AmbaNet — Sistem Manajemen Warnet
 
-Project ini merupakan kelanjutan dari tugas UTS menjadi **Milestone 1 Proyek UAS (Frontend Focus)** dengan menerapkan arsitektur **Model-View-Controller (MVC)** (Express.js, EJS, MySQL) serta modernisasi antarmuka sisi klien menggunakan **Vanilla JavaScript (ES6+)** dan manipulasi DOM.
+Project ini merupakan **Milestone 2 Proyek UAS (Integrasi Full-Stack)** yang melanjutkan hasil UTS dan Milestone 1 dengan menjembatani antarmuka **Vanilla JavaScript (ES6+)** ke server **Express.js** dan **MySQL** secara asinkronus menggunakan **RESTful JSON API**, **Fetch API (Zero-Reload)**, **5 UI State Asinkronus**, serta integrasi **Public REST API eksternal**.
 
-Aplikasi berbasis web untuk mengelola operasional **Warung Internet (Warnet)**, mulai dari pengelolaan komputer, data member, produk, hingga transaksi rental komputer.
-
-**Repositori UAS:** `https://github.com/DandiPrayata-lgtm/pemweb-uas-kelompok-01`
+- **Repositori UAS:** `https://github.com/DandiPrayata-lgtm/pemweb-uas-kelompok-01`
+- **Git Tag / Rilis:** `v2.0-milestone2`
 
 ## 📌 Deskripsi Project
 
-Sistem Manajemen Warnet merupakan aplikasi web yang dirancang untuk membantu pengelola warnet dalam mengelola aktivitas operasional secara terstruktur.
+Sistem Manajemen Warnet (**AmbaNet**) membantu pengelola warnet mencatat data komputer, member, produk, dan transaksi rental secara terstruktur menggunakan arsitektur **Model-View-Controller (MVC)**. Pada Milestone 2, seluruh operasi utama (*Create, Read, Search/Filter, Update, Delete*) berjalan di latar belakang via `fetch()` tanpa muat ulang halaman penuh (*zero full-page reload*).
 
-Melalui aplikasi ini, pengelola dapat mengelola data komputer yang tersedia, mencatat informasi member, mengatur produk yang dijual, serta mengelola transaksi penggunaan komputer.
-
-Aplikasi dikembangkan menggunakan arsitektur MVC agar kode program lebih terorganisasi dan mudah dikembangkan.
-
-## ✨ Fitur Sistem
-
-Berikut fitur utama yang tersedia dalam aplikasi:
+## ✨ Fitur Utama
 
 | Fitur | Deskripsi |
 |---|---|
-| Dashboard | Halaman utama aplikasi. |
-| Manajemen Komputer | Menampilkan, menambahkan, mengubah, dan menghapus data komputer. |
-| Manajemen Member | Mengelola informasi member, nomor HP, dan saldo. |
-| Manajemen Produk | Mengelola data produk, kategori, harga, dan stok. |
-| Manajemen Rental | Mengelola transaksi penggunaan komputer oleh member. |
-
-### Detail Data
-
-**1. Komputer**
-- Nomor PC
-- Jenis PC (Reguler, VIP, Premium)
-- Spesifikasi komputer
-- Status komputer (Tersedia, Digunakan, Maintenance)
-
-**2. Member**
-- Nama member
-- Nomor HP
-- Saldo
-- Tanggal pendaftaran
-
-**3. Produk**
-- Nama produk
-- Kategori
-- Harga
-- Stok
-
-**4. Rental**
-- Member
-- Komputer yang digunakan
-- Waktu mulai
-- Waktu selesai
-- Total biaya
+| Dashboard | Halaman utama aplikasi (termasuk integrasi Public REST API eksternal). |
+| Manajemen Komputer | CRUD data komputer (Nomor PC, Jenis PC, Spesifikasi, Status). |
+| Manajemen Member | CRUD data member (Nama, No HP, Saldo, Tanggal Daftar) via `/api/members` dengan live search *debounce*, 5 UI State, & anti-XSS. |
+| Manajemen Produk | CRUD data produk (Nama, Kategori, Harga, Stok). |
+| Manajemen Rental | CRUD transaksi penggunaan komputer oleh member. |
 
 ## 🛠️ Teknologi yang Digunakan
 
 | Teknologi | Kegunaan |
 |---|---|
 | Node.js | Runtime JavaScript di sisi server. |
-| Express.js | Framework untuk membangun server dan routing. |
-| EJS | Template engine untuk menghasilkan halaman HTML. |
-| MySQL | Database relasional untuk menyimpan data aplikasi. |
-| MySQL2 | Menghubungkan aplikasi Node.js dengan MySQL. |
-| Tailwind CSS | Membantu proses styling antarmuka. |
-| Git & GitHub | Version control dan kolaborasi pengembangan. |
+| Express.js | Framework server, routing EJS, dan RESTful JSON API (`express.json()`). |
+| EJS | Template engine untuk merender kerangka halaman HTML. |
+| MySQL & MySQL2 | Database relasional (`db_warnet`) dengan Prepared Statement `?` (anti-SQLi). |
+| Vanilla JavaScript (ES6+) | `fetch()` (`async/await`), `DocumentFragment`, `textContent` (anti-XSS), Custom Modal, Event Delegation, Regex real-time, & 5 UI State. |
+| Tailwind CSS | Styling antarmuka responsif. |
+| Git & GitHub | Feature Branch Workflow, Pull Request, *Peer Code Review*, & Git Tag. |
 
-## 🔄 Alur Kerja Sistem
+## 🔌 Kontrak RESTful JSON API
 
-Aplikasi menggunakan pola arsitektur **Model-View-Controller (MVC)**.
+Seluruh endpoint API menggunakan prefiks `/api/` dan amplop respons JSON konsisten:
+- **Sukses (`200` / `201`):** `{ "sukses": true, "pesan": "...", "total": N, "data": ... }`
+- **Galat (`400` / `404` / `500`):** `{ "sukses": false, "pesan": "..." }` *(tanpa membocorkan `err.sqlMessage` atau stack trace)*
 
-Secara umum, alur permintaan pada aplikasi adalah:
+## 🌐 Integrasi Public REST API Eksternal
 
-1. User mengakses halaman melalui browser.
-2. Request diterima oleh Express.js dan diteruskan ke Routes.
-3. Routes mengarahkan request ke Controller yang sesuai.
-4. Controller memproses request dan berkomunikasi dengan Model jika membutuhkan data.
-5. Model menjalankan query SQL ke database MySQL.
-6. Database mengembalikan hasil query kepada Model.
-7. Controller mengirimkan data ke View menggunakan `res.render()`.
-8. EJS menghasilkan halaman HTML yang ditampilkan kepada user.
-
-### Diagram Alur MVC
-
-```text
-             USER / BROWSER
-                    |
-                    | HTTP Request
-                    v
-               ROUTES
-                    |
-                    v
-              CONTROLLER
-                    |
-                    v
-                 MODEL
-                    |
-                    v
-              MYSQL DATABASE
-                    |
-                    v
-                 MODEL
-                    |
-                    v
-              CONTROLLER
-                    |
-                    v
-                 VIEW
-                  (EJS)
-                    |
-                    v
-              HTML RESPONSE
-                    |
-                    v
-             USER / BROWSER
-```
-
-### Contoh Alur Pengelolaan Data Komputer
-
-Ketika user membuka halaman komputer:
-
-1. User mengakses `/computers`.
-2. Express menjalankan route GET `/computers`.
-3. Controller memanggil fungsi pengambilan data pada Model.
-4. Model mengambil seluruh data komputer dari database.
-5. Controller menerima data dan mengirimkannya ke halaman EJS.
-6. Halaman komputer ditampilkan di browser.
-
-Ketika user menambahkan komputer:
-
-1. User membuka halaman tambah komputer.
-2. User mengisi formulir dan menekan tombol simpan.
-3. Browser mengirimkan request POST ke server.
-4. Controller menerima data dari `req.body`.
-5. Model menjalankan query INSERT ke database.
-6. Jika berhasil, user diarahkan kembali ke halaman komputer.
-
-Alur serupa diterapkan pada fitur Member, Produk, dan Rental.
+- **Nama & URL API:** `[Isi nama & URL lengkap Public REST API yang dipakai tim]`
+- **Alasan Pemilihan:** `[Jelaskan relevansi dengan tema AmbaNet / warnet]`
+- **Cara Kerja:** `[Jelaskan dipanggil langsung dari client (fetch) atau melalui proxy Express (GET /api/eksternal/...), lengkap dengan Loading State, anti-XSS textContent, dan Error Boundary saat offline/CORS]`
 
 ## 📂 Struktur Direktori Project
 
 ```text
 pemweb-uas-kelompok-01/
-│
 ├── config/
 │   └── database.js
-│
 ├── controllers/
 │   ├── computer.controller.js
 │   ├── member.controller.js
 │   ├── produk.controller.js
 │   └── rental.controller.js
-│
 ├── models/
 │   ├── computer.model.js
 │   ├── member.model.js
 │   ├── produk.model.js
 │   └── rental.model.js
-│
 ├── routes/
 │   ├── computer.routes.js
 │   ├── member.routes.js
 │   ├── produk.routes.js
 │   └── rental.routes.js
-│
 ├── views/
 │   ├── pages/
 │   │   ├── computers/
@@ -170,208 +71,98 @@ pemweb-uas-kelompok-01/
 │   │   │   ├── index.ejs
 │   │   │   ├── tambah.ejs
 │   │   │   └── edit.ejs
-│   │   ├── products/
+│   │   ├── produk/
 │   │   └── rentals/
-│   │
 │   └── partials/
 │       ├── header.ejs
 │       ├── sidebar.ejs
 │       └── footer.ejs
-│
 ├── public/
 │   ├── css/
-│   │   └── style.css
 │   └── js/
 │       ├── modul-members.js
-│       ├── [nama-file-rental].js
-│       ├── [nama-file-produk].js
-│       └── [nama-file-computer].js
-│
+│       ├── modul-produk.js
+│       └── modul-rental.js
 ├── .env.example
 ├── .gitignore
 ├── app.js
-├── database.sql
+├── db_warnet.sql
 ├── package.json
 └── package-lock.json
 ```
 
-**Keterangan:**
-
-- `config/`: Konfigurasi koneksi database.
-- `controllers/`: Mengatur logika aplikasi dan request dari user.
-- `models/`: Mengelola komunikasi dan query ke database.
-- `routes/`: Mendefinisikan endpoint aplikasi.
-- `views/pages/`: Menyimpan halaman utama aplikasi menggunakan EJS.
-- `views/partials/`: Menyimpan komponen tampilan yang digunakan kembali.
-- `public/`: Menyimpan file statis seperti CSS, gambar, dan JavaScript.
-- `app.js`: Entry point aplikasi Express.js.
-
-*Catatan: Sesuaikan struktur direktori ini dengan kondisi final repository, termasuk file Member yang mungkin belum tercantum di atas.*
-
 ## 🗄️ Database
 
-Aplikasi menggunakan MySQL dengan nama database:
+Database MySQL bernama **`db_warnet`** dengan 4 tabel utama: `computer`, `member`, `produk`, dan `rental`.
+- Tabel `rental` berelasi dengan `member` (`id_member`) dan `computer` (`id_computer`).
 
-```sql
-db_warnet
-```
+## 🚀 Panduan Menjalankan & Pengujian Lokal
 
-Database memiliki tabel utama berikut:
-
-| Tabel | Fungsi |
-|---|---|
-| `computer` | Menyimpan informasi komputer. |
-| `member` | Menyimpan informasi member. |
-| `produk` | Menyimpan informasi produk. |
-| `rental` | Menyimpan transaksi rental komputer. |
-
-### Relasi Antar Tabel
-
-- Tabel `rental` memiliki relasi dengan tabel `member` melalui `id_member`.
-- Tabel `rental` memiliki relasi dengan tabel `computer` melalui `id_computer`.
-- Satu member dapat memiliki beberapa transaksi rental.
-- Satu komputer dapat tercatat dalam beberapa transaksi rental pada waktu yang berbeda.
-
-## ⚙️ Persyaratan Sistem
-
-Sebelum menjalankan project, pastikan perangkat sudah memiliki:
-
-1. [Node.js](https://nodejs.org/) dan npm.
-2. [Git](https://git-scm.com/).
-3. [MySQL](https://dev.mysql.com/downloads/mysql/) atau MySQL melalui XAMPP.
-4. Code editor seperti [Visual Studio Code](https://code.visualstudio.com/).
-
-## 🚀 Instalasi dan Menjalankan Project
-
-Ikuti langkah-langkah berikut untuk menjalankan aplikasi di komputer lokal.
-
-### 1. Clone Repository
-
-Buka terminal atau Git Bash, kemudian jalankan:
-
+### 1. Clone Repositori & Install Dependencies
 ```bash
-git clone https://github.com/DandiPrayata-lgtm/pemweb-uas-kelompok-01.git
-```
-
-Ganti URL tersebut dengan URL repository kelompok yang sebenarnya.
-
-Masuk ke direktori project:
-
-```bash
-cd warnet
-```
-
-### 2. Install Dependencies
-
-Jalankan perintah berikut untuk menginstal seluruh package yang dibutuhkan:
-
-```bash
+git clone [https://github.com/DandiPrayata-lgtm/pemweb-uas-kelompok-01.git](https://github.com/DandiPrayata-lgtm/pemweb-uas-kelompok-01.git)
+cd pemweb-uas-kelompok-01
 npm install
 ```
 
-### 3. Konfigurasi Database
-
-Buat database MySQL dengan nama:
-
-```sql
-CREATE DATABASE db_warnet;
-```
-
-Kemudian import file SQL project jika tersedia.
-
-Pastikan tabel `computer`, `member`, `produk`, dan `rental` sudah dibuat sesuai struktur database aplikasi.
-
-### 4. Konfigurasi Environment
-
-Buat file `.env` di direktori utama project.
-
-Contoh konfigurasi (sesuaikan nama variabel dengan yang digunakan pada `config/database.js`):
-
+### 2. Konfigurasi Environment (`.env`)
+Salin `.env.example` menjadi `.env`, lalu sesuaikan kredensial MySQL lokal Anda *(file `.env` dan `node_modules/` dilarang terunggah ke GitHub)*:
 ```env
 DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=
 DB_NAME=db_warnet
 DB_PORT=3306
-
 PORT=3000
 ```
 
-**Penting:** Jangan mengunggah file `.env` yang berisi konfigurasi pribadi atau kredensial database ke GitHub. Gunakan `.env.example` sebagai template konfigurasi.
+### 3. Impor Database
+Buat database `db_warnet` di MySQL (Laragon/XAMPP/phpMyAdmin), lalu impor file **`db_warnet.sql`**.
 
-### 5. Jalankan Aplikasi
-
-Jalankan aplikasi sesuai script yang tersedia di `package.json`.
-
-Jika menggunakan script start:
-
-```bash
-npm start
-```
-
-Atau jika menggunakan script dev:
-
+### 4. Jalankan Server
 ```bash
 npm run dev
 ```
+Jika berhasil, server aktif di `http://localhost:3000`.
 
-Apabila berhasil, server dapat diakses melalui:
+### 5. Pengujian Mandiri
+- **API Testing (Postman / Thunder Client):** Uji `GET`, `GET/:id`, `POST`, `PUT`, dan `DELETE` pada `/api/[modul]` dengan status code `200`, `201`, `400`, dan `404` serta header `Content-Type: application/json`.
+- **Zero-Reload & 5 UI State (Chrome DevTools → Network → `Fetch/XHR`):** Pastikan halaman tidak reload penuh saat CRUD/search, serta aktifkan mode **Offline** (tanpa refresh halaman) untuk memverifikasi *Error State* + tombol **Coba Lagi**.
+- **Keamanan:** Uji input `' OR '1'='1` (SQLi aman via Prepared Statement `?`) dan `<img src=x onerror=alert(1)>` (XSS aman via `textContent`).
 
-```text
-http://localhost:3000
-```
-
-## 🌿 Kolaborasi dengan Git dan GitHub
-
-Project dikembangkan menggunakan **Feature Branch Workflow** dengan standar **Conventional Commits** dan **Pull Request (PR)**:
+## 🌿 Alur Kerja Git & Branching
 
 | Branch | Fungsi |
 |---|---|
-| `main` | Branch utama (rilis stabil). |
-| `development` | Branch integrasi seluruh fitur sebelum digabung ke `main`. |
-| `feature/frontend-member-dandi` | Modernisasi frontend modul Member. |
-| `feature/frontend-rental-[rian]` | Modernisasi frontend modul Rental. |
-| `feature/frontend-produk-[bayu]` | Modernisasi frontend modul Produk. |
-| `feature/frontend-computer-[rama]` | Modernisasi frontend modul Computer. |
+| `main` | Rilis stabil (diberi tag `v2.0-milestone2`). |
+| `development` | Branch integrasi seluruh fitur API melalui Pull Request. |
+| `feature/api-member-dandi` | REST API & Fetch Zero-Reload modul Member. |
+| `feature/api-rental-[nama]` | REST API & Fetch Zero-Reload modul Rental. |
+| `feature/api-produk-[nama]` | REST API & Fetch Zero-Reload modul Produk. |
+| `feature/api-computer-[nama]` | REST API & Fetch Zero-Reload modul Computer. |
 
-### Alur Kolaborasi
-1. Membuat branch fitur baru dari branch `development`.
-2. Melakukan commit mandiri menggunakan format *Conventional Commits* (contoh: `feat(members): tambah modal kustom, event delegation, live search, dan validasi regex`).
-3. Melakukan push ke branch fitur masing-masing dan membuka **Pull Request (PR)** ke branch `development`.
-4. Setelah seluruh fitur teruji dan di-merge ke `development`, dilakukan PR akhir dari `development` ke `main`.
+Alur integrasi:
+1. Buat branch fitur dari `development` → kerjakan & commit bertahap → push.
+2. Buka **Pull Request** ke `development` + minimal 1 *Peer Code Review*.
+3. Setelah semua modul tergabung dan diuji bersama, merge `development` ke `main` lalu buat tag:
+   ```bash
+   git checkout main
+   git pull origin main
+   git tag v2.0-milestone2
+   git push origin --tags
+   ```
 
-Contoh mengirim perubahan:
+## 👥 Anggota Kelompok & Pembagian Modul
 
-```bash
-git add .
-git commit -m "feat: add product feature"
-git push origin fitur/produk
-```
-
-Contoh menggabungkan fitur ke `main`:
-
-```bash
-git switch main
-git pull origin main
-git merge origin/fitur/produk
-git push origin main
-```
-
-## 👥 Anggota Kelompok & Pembagian Modul Frontend
-
-Berikut anggota yang berkontribusi dalam pengembangan aplikasi:
-
-| No | Nama Lengkap | NIM | Modul | Berkas JavaScript | Fitur DOM / Regex yang Dikerjakan | GitHub |
-|---|---|---|---|---|---|---|
-| 1 | Dandi Prayata | [42530009] | Member | `public/js/modul-members.js` | Custom Modal hapus (`classList`, Batal/klik luar/`Escape`), Event Delegation (`tbody` + `closest()`), Live Search & counter real-time, Validasi Regex real-time (`input` & `submit`, anti-XSS `textContent`) | [@DandiPrayata-lgtm](https://github.com/DandiPrayata-lgtm) |
-| 2 | [Nama Lengkap Ryan] | [42530033] | Rental | `public/js/[nama-file-rental].js` | Custom Modal, Event Delegation, Live Search, dan Validasi Regex | [@ryanthaaa](https://github.com/ryanthaaa) |
-| 3 | [Nama Lengkap Bayu Trias] | [42530019] | Produk | `public/js/[nama-file-produk].js` | [Isi fitur DOM / Regex modul Produk] | [@BayuuuTriasss](https://github.com/BayuuuTriasss) |
-| 4 | [Nama Lengkap Rama] | [42530040] | Computer | `public/js/[nama-file-computer].js` | [Isi fitur DOM / Regex modul Computer] | [@ramadiputra01](https://github.com/ramadiputra01) |
+| No | Nama Lengkap | NIM | Modul | GitHub |
+|---|---|---|---|---|
+| 1 | Dandi Prayata | 42530009 | Member (`/api/members`) | [@DandiPrayata-lgtm](https://github.com/DandiPrayata-lgtm) |
+| 2 | [Nama Lengkap Ryan] | 42530033 | Rental (`/api/rentals`) | [@ryanthaaa](https://github.com/ryanthaaa) |
+| 3 | [Nama Lengkap Bayu Trias] | 42530019 | Produk (`/api/produk`) | [@BayuuuTriasss](https://github.com/BayuuuTriasss) |
+| 4 | [Nama Lengkap Rama] | 42530040 | Computer (`/api/computers`) | [@ramadiputra01](https://github.com/ramadiputra01) |
 
 ## 📄 Lisensi
 
 Project ini dikembangkan untuk keperluan pembelajaran dan penyelesaian tugas perkuliahan.
-
----
 
 **Developed by Kelompok 1 AmbaLord.**
