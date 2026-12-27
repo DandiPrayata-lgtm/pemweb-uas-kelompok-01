@@ -13,7 +13,10 @@ app.set('view engine', 'ejs')
 
 // Dashboard
 app.get('/', (req, res) => {
-    res.send("HALAMAN DASHBOARD")
+    res.render('pages/dashboard', {
+        pageTitle: 'Dashboard',
+        activePage: 'dashboard'
+    });
 });
 
 // Untuk member
