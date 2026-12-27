@@ -13,6 +13,18 @@ const ProdukModel = {
         return rows;
     },
 
+    search: async (keyword) => {
+        const like = `%${keyword}%`;
+        const sql = `
+            SELECT * FROM produk
+            WHERE nama_produk LIKE ? OR kategori LIKE ?
+            ORDER BY id_produk DESC
+        `;
+
+        const [rows] = await db.query(sql, [like, like]);
+        return rows;
+    },
+
     // Mengambil satu data produk berdasarkan ID
     getById: async (id) => {
         const [rows] = await db.query(
