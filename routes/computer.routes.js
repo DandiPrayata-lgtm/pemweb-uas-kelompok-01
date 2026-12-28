@@ -17,4 +17,11 @@ router.post('/computers/edit/:id', computerController.updateComputer);
 // DELETE 
 router.post('/computers/delete/:id', computerController.deleteComputer);
 
+// RESTful JSON API Routes
+router.get('/api/computers', computerController.apiGetAllComputers);
+router.get('/api/computers/:id', computerController.apiGetComputerById);
+router.post('/api/computers', computerController.apiCreateComputer);
+router.put('/api/computers/:id', computerController.apiUpdateComputer);
+router.delete('/api/computers/:id', computerController.apiDeleteComputer);
+
 module.exports = router;
