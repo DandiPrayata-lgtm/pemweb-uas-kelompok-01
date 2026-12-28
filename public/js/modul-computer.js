@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-
     const tampilkanToast = (pesan, tipe = 'success') => {
         let toast = document.querySelector('#computer-toast');
         if (!toast) {
@@ -237,10 +236,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // ==========================================
-    // 2. HALAMAN FORM (tambah.ejs & edit.ejs):
-    //    VALIDASI REGEX + MODAL + FETCH POST/PUT
-    // ==========================================
     const computerForm = document.querySelector('#computer-form');
     const modalSimpan = document.querySelector('#modal-simpan-computer');
     const btnBatalSimpan = document.querySelector('#btn-batal-simpan');
