@@ -2,13 +2,23 @@ const db = require('../config/database');
 
 const MemberModel = {
 
-    // READ: Mengambil seluruh data member
-    getAll: async () => {
-    const [rows] = await db.query(
-        'SELECT * FROM member ORDER BY id_member DESC'
-    );
-    return rows;
-},
+    // READ: Mengambil seluruh data member (mendukung filter opsional ?q=...)
+    getAll: async (q = '') => {
+        const keyword = q.trim();
+        if (keyword) {
+            const likeKeyword = `%${keyword}%`;
+            const [rows] = await db.query(
+                'SELECT * FROM member WHERE nama LIKE ? OR no_hp LIKE ? ORDER BY id_member DESC',
+                [likeKeyword, likeKeyword]
+            );
+            return rows;
+        }
+
+        const [rows] = await db.query(
+            'SELECT * FROM member ORDER BY id_member DESC'
+        );
+        return rows;
+    },
 
     // Mengambil satu data member berdasarkan ID
     getById: async (id) => {

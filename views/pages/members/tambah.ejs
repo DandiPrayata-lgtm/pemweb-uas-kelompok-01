@@ -15,7 +15,8 @@
     </div>
 
     <div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-2xl p-6 md:p-8">
-        <form id="memberForm" action="/members/create" method="POST" class="space-y-5" novalidate>
+        <form id="memberForm" data-mode="create" action="/members/create" method="POST" class="space-y-5" novalidate>
+            <div id="formAlert" class="hidden px-4 py-3 rounded-lg border text-sm" role="alert"></div>
 
             <!-- Nama -->
             <div>
@@ -93,6 +94,7 @@
                 </a>
                 <button
                     type="submit"
+                    id="submitMemberBtn"
                     class="px-5 py-3 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition"
                 >
                     Simpan Member

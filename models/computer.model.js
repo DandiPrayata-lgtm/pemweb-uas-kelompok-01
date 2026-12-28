@@ -3,14 +3,28 @@ const db = require('../config/database');
 const ComputerModel = {
 
     // READ: Mengambil seluruh data komputer
-    getAll: async () => {
-        const sql = `
+    getAll: async (keyword = '') => {
+        let sql = `
             SELECT *
             FROM computer
-            ORDER BY id_computer DESC
         `;
 
-        const [rows] = await db.query(sql);
+        const params = [];
+
+        if (keyword) {
+            sql += `
+                WHERE CAST(nomor_pc AS CHAR) LIKE ?
+                   OR COALESCE(jenis_pc, '') LIKE ?
+                   OR COALESCE(spesifikasi, '') LIKE ?
+                   OR COALESCE(status, '') LIKE ?
+            `;
+            const like = `%${keyword}%`;
+            params.push(like, like, like, like);
+        }
+
+        sql += ` ORDER BY id_computer DESC`;
+
+        const [rows] = await db.query(sql, params);
         return rows;
     },
 
